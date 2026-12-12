@@ -1,0 +1,48 @@
+<?php
+// 19IO Panel (combined) — configuration EXAMPLE.
+// Copy to config.php and fill in YOUR values. NEVER commit/upload config.php
+// with real secrets to a public place. Keep it outside public_html if you can.
+// STANDALONE panel: there are NO API keys here — nothing talks to Hestia or
+// any external service. The panel manages the server directly (local files,
+// local SQLite, vhost files under storage/vhosts/).
+return [
+    // Your VPS (Ubuntu 24.04, server.sodns.cyou)
+    'server_ip'  => '144.79.218.50',
+    'hostname'   => 'server.sodns.cyou',
+
+    // Panel's own storage (SQLite, created by install.php)
+    'db_path' => __DIR__ . '/storage/panel.sqlite',
+
+    // Home directory the panel manages. Each account gets a folder here:
+    //   <home_path>/<username>/public_html   (IP-only site / account domain)
+    //   <home_path>/<username>/web/<domain>/public_html  (extra domains)
+    // On the VPS this is a NEW folder just for this panel, e.g. /home/19io
+    // — do NOT point it at /home/mk while Hestia still owns that home.
+    'home_path' => '/home/19io',
+
+    // Ports the panel is served on (see README "Ports & vhosts").
+    // WHM (root + reseller) listens on 3099, user cPanel view on 2099,
+    // webmail on 2065. The PHP app itself runs behind the web server;
+    // these ports are vhost listen ports, not a built-in PHP server.
+    'whm_port'     => 3099,
+    'cpanel_port'  => 2099,
+    'webmail_port' => 2065,
+
+    // Where port 2065 sends users. Leave the placeholder until a real
+    // webmail (e.g. Roundcube) is installed on the VPS, then put its URL here.
+    'webmail_url' => 'https://144.79.218.50/webmail/',
+
+    // Default package name used when creating an account (local label only).
+    'default_package' => 'default',
+
+    'panel_name' => '19IO Panel',
+    // Terminal is permission-based: only these panel roles see/use Terminal.
+    // Default: root only. Add 'reseller' or 'user' only if you mean it.
+    'terminal_roles' => ['root'],
+    'timezone'   => 'Asia/Dhaka',
+    // Session lifetime in seconds (2 hours)
+    'session_lifetime' => 7200,
+    // Failed logins before lockout / lockout seconds
+    'lockout_attempts' => 5,
+    'lockout_seconds'  => 600,
+];

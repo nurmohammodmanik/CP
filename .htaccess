@@ -1,0 +1,5 @@
+# Deny direct web access to the config and storage, and directory listings.
+Options -Indexes
+<FilesMatch "^(config\.php|\.env)$">
+    Require all denied
+</FilesMatch>

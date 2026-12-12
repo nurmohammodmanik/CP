@@ -1,0 +1,8 @@
+# 19IO Panel — never commit secrets or runtime data.
+config.php
+.env
+storage/*
+!storage/.htaccess
+*.sqlite
+*.sqlite-journal
+.DS_Store
